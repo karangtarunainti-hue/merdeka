@@ -321,6 +321,7 @@ async function loadDB(){
       _lastKnownUpdatedAt[table] = new Map(result[key].map(r => [r.id, r.updated_at || null]));
     });
     if(failedTables.length){
+      result._partial = true;
       toast(`⚠️ Gagal memuat data: ${failedTables.join(', ')} — cek koneksi lalu muat ulang halaman`);
     }
 
@@ -787,6 +788,8 @@ function saveDB(){
   // dulu sebelum panggil saveDB) — buang cache saldo per-event (js/16-ui-helpers.js)
   // supaya renderSidebar() berikutnya hitung ulang, bukan tampilkan angka basi.
   invalidateSaldoEventCache();
+  // Ada perubahan lokal: refresh berikutnya harus memuat penuh.
+  _lastVersionKey = null;
   _hasPendingLocalChange = true;
   clearTimeout(_saveDBTimer);
   _saveDBTimer = setTimeout(_flushSaveDB, 400);

@@ -45,6 +45,21 @@ function _refreshGuardOk(){
   return true;
 }
 
+// Cek murah sebelum muat ulang: kalau versi data (sql/45) dan sesi masih sama,
+// tidak ada yang perlu diunduh. Tetap muat penuh tiap 10 menit sebagai pengaman.
+// Selama migrasi belum dijalankan, getDataVersionKey() = null → perilaku lama.
+const FULL_REFRESH_INTERVAL_MS = 10 * 60 * 1000;
+let _lastVersionKey = null;
+let _lastFullRefreshAt = 0;
+
+async function getDataVersionKey(){
+  try{
+    const { data, error } = await sb.from('kt_data_version').select('version').eq('id', 1).maybeSingle();
+    if(error || !data) return null;
+    return `${data.version}|${localStorage.getItem(SESSION_TOKEN_KEY) || ''}`;
+  }catch(e){ return null; }
+}
+
 async function refreshFromServer(){
   if(_refreshInFlight) return;
   // Tab/aplikasi di latar belakang tidak perlu menarik data; begitu dibuka lagi,
@@ -53,6 +68,10 @@ async function refreshFromServer(){
   if(!_refreshGuardOk()) return;
   _refreshInFlight = true;
   try{
+    // Versi dibaca SEBELUM memuat, supaya perubahan di tengah proses muat
+    // tetap terdeteksi pada siklus berikutnya.
+    const versionKey = await getDataVersionKey();
+    if(versionKey && versionKey === _lastVersionKey && Date.now() - _lastFullRefreshAt < FULL_REFRESH_INTERVAL_MS) return;
     const fresh = await loadDB();
     // Kalau loadDB() gagal total (mis. sinyal putus sebentar di tengah siklus
     // refresh ini), `fresh` isinya database KOSONG (lihat _loadFailed di loadDB()).
@@ -78,6 +97,8 @@ async function refreshFromServer(){
     renderSidebar();
     renderTopbarSaldo();
     renderContent();
+    _lastVersionKey = fresh._partial ? null : versionKey;
+    _lastFullRefreshAt = Date.now();
   }catch(e){
     console.error('Auto-refresh gagal, akan dicoba lagi:', e);
   }finally{

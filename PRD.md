@@ -28,7 +28,7 @@ PWA untuk mengelola kegiatan dan keuangan Karang Taruna Inti: pencatatan, belanj
 ## 5. Arsitektur singkat
 Vanilla JS (digabung dengan esbuild), Supabase, dan Cloudflare Workers. Detail ada di `README.md` dan `CLAUDE.md`.
 
-## 6. Perubahan terbaru (cache v58)
+## 6. Perubahan terbaru (cache v59)
 - Auto-refresh memuat ulang hanya jika versi data berubah (perlu `sql/45-data-version-migration.sql`).
 - Auto-refresh 20 detik menjadi 60 detik, dijeda saat tidak terlihat.
 - Service worker memakai `no-cache` dan hanya menyimpan respons sukses.
@@ -37,6 +37,8 @@ Vanilla JS (digabung dengan esbuild), Supabase, dan Cloudflare Workers. Detail a
 - Memperbarui menu Panduan dan label di bawah Saldo Akhir.
 
 - Muat penuh pengaman tiap 30 menit untuk menghemat egress free tier.
+
+- Penyesuaian iPhone: area aman, input tanpa zoom, status bar terbaca.
 
 ## 7. Backlog yang diusulkan (belum disepakati)
 1. Muat ulang per tabel yang berubah, atau Supabase Realtime.

@@ -268,7 +268,7 @@ initOfflineGuard();
   // kalau hari ini belum ada snapshot sama sekali & user sedang login.
   cobaSnapshotHarian();
 
-  // Auto-refresh: tarik ulang data tiap 20 detik supaya perubahan dari
+  // Auto-refresh: tarik ulang data tiap 60 detik supaya perubahan dari
   // device/akun lain terlihat tanpa perlu reload manual (lihat bagian
   // AUTO-REFRESH di atas untuk pengaman-pengamannya).
   setInterval(refreshFromServer, AUTO_REFRESH_INTERVAL_MS);

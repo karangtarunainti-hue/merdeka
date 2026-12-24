@@ -47,6 +47,9 @@ function _refreshGuardOk(){
 
 async function refreshFromServer(){
   if(_refreshInFlight) return;
+  // Tab/aplikasi di latar belakang tidak perlu menarik data; begitu dibuka lagi,
+  // listener visibilitychange di 19-init.js langsung refresh.
+  if(document.visibilityState === 'hidden') return;
   if(!_refreshGuardOk()) return;
   _refreshInFlight = true;
   try{
@@ -69,7 +72,7 @@ async function refreshFromServer(){
     // tombol "Segarkan" manual, jadi stok yang tampil ke user bisa basi berjam-
     // jam kalau dipakai banyak orang sekaligus. Disertakan di sini (guard yang
     // sama: dilewati kalau ada modal terbuka/sedang menyimpan/offline) supaya
-    // ikut ter-refresh tiap 20 detik seperti data lainnya.
+    // ikut ter-refresh secara berkala seperti data lainnya.
     if(gudangLoaded) await loadGudangData();
     applyOrgBranding();
     renderSidebar();
@@ -82,5 +85,5 @@ async function refreshFromServer(){
   }
 }
 
-const AUTO_REFRESH_INTERVAL_MS = 20000;
+const AUTO_REFRESH_INTERVAL_MS = 60000;
 

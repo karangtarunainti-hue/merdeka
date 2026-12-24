@@ -66,7 +66,7 @@ async function buildJsBundle() {
   const parts = [];
   for (const file of MODULE_ORDER) {
     const filePath = path.join(jsDir, file);
-    const result = await esbuild.transform(fs.readFileSync(filePath, 'utf8'), { minify: true, loader: 'js' });
+    const result = await esbuild.transform(fs.readFileSync(filePath, 'utf8'), { minify: true, loader: 'js', charset: 'utf8' });
     parts.push(result.code.trimEnd());
   }
   const bundle = parts.join('\n;\n');

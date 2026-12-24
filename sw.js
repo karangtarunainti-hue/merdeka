@@ -8,7 +8,7 @@
    NAIKKAN CACHE_VERSION setiap kali index.html/style.css/js/*
    diupdate, supaya HP pengguna otomatis ambil versi baru.
    ============================================================ */
-const CACHE_VERSION = 'v52';
+const CACHE_VERSION = 'v53';
 const CACHE_NAME = `kt-shell-${CACHE_VERSION}`;
 
 // App awalnya 1 file besar (script.js, sudah dihapus dari repo), lalu
@@ -67,9 +67,9 @@ self.addEventListener('fetch', (event) => {
   // HTTP cache bawaan browser/CDN (bukan Cache Storage kita), tergantung
   // header Cache-Control dari hosting — jadi walau kode di sini sudah
   // "network-first", device tertentu masih bisa dapat file lama beberapa
-  // saat kalau layer cache HTTP itu belum kadaluarsa. `cache:'no-store'`
-  // memaksa permintaan ini betul-betul ke jaringan, tidak boleh dijawab
-  // dari cache manapun selain Cache Storage kita sendiri sebagai fallback.
+  // saat kalau layer cache HTTP itu belum kadaluarsa. `cache:'no-cache'`
+  // memaksa browser selalu bertanya ke server dulu; kalau file belum berubah
+  // server cukup menjawab 304 sehingga isinya tidak diunduh ulang (hemat kuota).
   // FALLBACK TERAKHIR: Response buatan tangan, dipakai kalau semua upaya
   // lain (fetch jaringan MAUPUN baca dari Cache Storage) gagal total.
   const fallbackResponse = () => new Response(
@@ -78,10 +78,13 @@ self.addEventListener('fetch', (event) => {
   );
 
   event.respondWith(
-    fetch(req.url, { cache: 'no-store' })
+    fetch(req.url, { cache: 'no-cache' })
       .then((res) => {
-        const resClone = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(req, resClone)).catch(() => {});
+        // Hanya simpan respons sukses, supaya halaman error server tidak menimpa salinan offline.
+        if (res.ok) {
+          const resClone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, resClone)).catch(() => {});
+        }
 
         // FIX: kalau server (Cloudflare) redirect request ini (mis. "/" -> "/index.html",
         // http -> https, atau strip/tambah trailing slash), `res.redirected` jadi true.

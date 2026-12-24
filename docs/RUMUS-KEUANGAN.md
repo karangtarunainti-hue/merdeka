@@ -88,7 +88,7 @@ Ringkasan memakai `hitungBukuUtama`. Barang yang belum dibeli tetap dicantumkan 
 
 ## 8. Temuan yang perlu diperiksa
 
-1. **Label tidak sesuai rumus.** Di bawah "Saldo Akhir" tertulis bahwa angka itu proyeksi yang sudah termasuk kebutuhan dan hadiah yang direncanakan. Rumusnya hanya mengurangi yang sudah **dibeli**.
+1. **Label Saldo Akhir** (sudah diperbaiki, v56): sekarang menyatakan bahwa hanya belanja yang sudah dibeli yang dipotong.
 2. **Komentar kode usang.** Di Kas, komentar menyebut bulan dengan net ≤ 0 tidak dibuat; kodenya hanya melewati net = 0.
 3. **Tunggakan lintas tahun** Dana Sosial tidak dijumlahkan.
 4. **Bulan tanpa anggota wajib** tidak masuk saldo total, termasuk pembayaran yang tanggalnya jatuh di bulan itu.

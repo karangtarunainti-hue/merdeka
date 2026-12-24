@@ -78,7 +78,7 @@ function renderPanduan(){
     <div class="panel-body">
       <div class="panduan-tip-list">
         <div class="panduan-tip"><span class="tip-icon">📊</span><span><b>Saldo Akhir</b> = (iuran lunas + donasi uang + pemasukan lain) dikurangi (operasional + belanja yang sudah dicentang dibeli).</span></div>
-        <div class="panduan-tip"><span class="tip-icon">⚠️</span><span>Belanja yang <b>masih rencana belum memotong saldo</b>, walaupun keterangan di bawah Saldo Akhir menyebut proyeksi. Sisakan uang untuk rencana tersebut.</span></div>
+        <div class="panduan-tip"><span class="tip-icon">⚠️</span><span>Belanja yang <b>masih rencana belum memotong saldo</b>. Sisakan uang untuk rencana tersebut.</span></div>
         <div class="panduan-tip"><span class="tip-icon">🛒</span><span>Centang <b>dibeli</b> setelah barang benar-benar dibeli. Barang hadiah "wajib pack" dihitung per pack penuh.</span></div>
         <div class="panduan-tip"><span class="tip-icon">👛</span><span>Saldo per kegiatan, ${esc(getOrgNamaKas())}, dan Dana Sosial dihitung sendiri-sendiri. Rekap bulanan Dana Sosial otomatis tampil di ${esc(getOrgNamaKas())}.</span></div>
       </div>

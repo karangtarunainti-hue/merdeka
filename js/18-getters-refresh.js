@@ -46,9 +46,9 @@ function _refreshGuardOk(){
 }
 
 // Cek murah sebelum muat ulang: kalau versi data (sql/45) dan sesi masih sama,
-// tidak ada yang perlu diunduh. Tetap muat penuh tiap 10 menit sebagai pengaman.
+// tidak ada yang perlu diunduh. Tetap muat penuh tiap 30 menit sebagai pengaman.
 // Selama migrasi belum dijalankan, getDataVersionKey() = null → perilaku lama.
-const FULL_REFRESH_INTERVAL_MS = 10 * 60 * 1000;
+const FULL_REFRESH_INTERVAL_MS = 30 * 60 * 1000;
 let _lastVersionKey = null;
 let _lastFullRefreshAt = 0;
 

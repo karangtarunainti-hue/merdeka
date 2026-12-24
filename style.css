@@ -3353,3 +3353,16 @@ table.ds-rekap-table td.num, table.ds-rekap-table th:not(:first-child){ text-ali
 @media (max-width:480px){
   .second-brain-grid{ grid-template-columns:1fr; }
 }
+
+/* Perbaikan UI: teks kosong & judul kolom terpotong di HP */
+.empty-row td{white-space:normal !important; overflow:visible !important; text-overflow:clip !important;}
+@media (max-width:640px){
+  table.kas-table-mobile th:nth-child(1), table.kas-table-mobile td:nth-child(1){width:10%; padding-left:8px; padding-right:2px;}
+  table.kas-table-mobile th:nth-child(2), table.kas-table-mobile td:nth-child(2){width:26%;}
+  table.operasional-table th:nth-child(3), table.operasional-table td:nth-child(3){width:32%;}
+  table.operasional-table th:nth-child(5), table.operasional-table td:nth-child(5){width:12%; padding-left:2px; padding-right:2px;}
+  table.operasional-table thead th{letter-spacing:0;}
+}
+@media (max-width:380px){
+  table.kas-table-mobile th:nth-child(2), table.kas-table-mobile td:nth-child(2){width:33%;}
+}
